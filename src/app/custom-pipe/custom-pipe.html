@@ -1,0 +1,43 @@
+<div class="container">
+
+  <h1 class="title">{{ academyName }}</h1>
+
+  <h2 class="table-title">International Student Details</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Sr No</th>
+          <th>Original Name</th>
+          <th>Formatted Name</th>
+          <th>Gender Format</th>
+          <th>Country Code</th>
+          <th>Formatted Mobile</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let person of persons; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ person.fullName }}</td>
+          <td>{{ person.fullName | nameFormatter }}</td>
+          <td>{{ person.fullName | nameFormatter:person.gender }}</td>
+          <td>{{ person.countryCode }}</td>
+          <td>{{ person.mobileNo | mobileNoFormatter:person.countryCode }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="substring-section">
+    <h3>Substring Examples</h3>
+
+    <div class="substring-box">
+      <p>{{ academyName | subString }}</p>
+      <p>{{ academyName | subStringWithParameter:2 }}</p>
+      <p>{{ academyName | subStringWithParameter:9:18 }}</p>
+    </div>
+  </div>
+
+</div>
